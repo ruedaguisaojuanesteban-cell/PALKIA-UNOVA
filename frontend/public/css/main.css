@@ -1421,7 +1421,7 @@ main > section {
 }
 
 .service-card-expandable[open] .service-card-toggle::after {
-  content: "−";
+  content: "\u00e2\u02c6\u2019";
 }
 
 .service-card-featured .service-card-toggle,
@@ -1557,6 +1557,11 @@ main > section {
   margin-top: 22px;
 }
 
+#register-form .form-field label::after {
+  content: ' *';
+  color: #c2415a;
+}
+
 .auth-form[hidden],
 [hidden] {
   display: none !important;
@@ -1594,13 +1599,16 @@ main > section {
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
 }
 
-.form-field.has-error input {
+.form-field.has-error input,
+.form-field.has-error select {
   border-color: #dc6472;
   box-shadow: 0 0 0 3px rgba(220, 100, 114, 0.12);
 }
 
-.form-field.is-valid input {
+.form-field.is-valid input,
+.form-field.is-valid select {
   border-color: #62b99a;
+  box-shadow: 0 0 0 3px rgba(98, 185, 154, 0.1);
 }
 
 .auth-field-feedback {
@@ -1608,6 +1616,7 @@ main > section {
   color: #6a5a7b;
   font-size: 11px;
   line-height: 1.3;
+  transition: color 160ms ease, transform 160ms ease;
 }
 
 .form-field.has-error .auth-field-feedback {
@@ -1618,9 +1627,28 @@ main > section {
   color: #267554;
 }
 
+.form-field.has-error .auth-field-feedback,
+.form-field.is-valid .auth-field-feedback {
+  transform: translateY(-1px);
+}
+
 .input-hint {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 7px;
+  border: 1px solid #e8def5;
+  border-radius: 999px;
   color: var(--muted);
+  background: #fbf9ff;
   font-size: 12px;
+  line-height: 1.2;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.form-field.is-valid .input-hint {
+  border-color: #b9e2d1;
+  color: #267554;
+  background: #f2fbf7;
 }
 
 .auth-submit {
@@ -4024,3 +4052,4 @@ dialog.auth-dialog-fullscreen::backdrop {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
