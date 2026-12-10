@@ -12,35 +12,35 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
       .auth-showcase-copy
         p.eyebrow Acceso al sistema
         h2 Estacionamiento inteligente, en tiempo real.
-        p Gestiona tus vehículos, reserva tu celda favorita y consulta ingresos o facturación desde un panel diseñado para cada rol.
+        p Gestiona tus vehÃ­culos, reserva tu celda favorita y consulta ingresos o facturaciÃ³n desde un panel diseÃ±ado para cada rol.
         ul.auth-showcase-points
           li
             span.live-dot(aria-hidden="true")
             span Disponibilidad de celdas actualizada al instante
           li
             span.live-dot(aria-hidden="true")
-            span Reservas rápidas para automóviles y motocicletas
+            span Reservas rÃ¡pidas para automÃ³viles y motocicletas
           li
             span.live-dot(aria-hidden="true")
             span Historial, facturas y control operativo unificado
       .auth-showcase-footer
-        span Palkia Unova · Conexión cifrada con el servidor
+        span Palkia Unova Â· ConexiÃ³n cifrada con el servidor
 
     .auth-form-stage
-      button.auth-close(type="button" aria-label="Cerrar formulario" data-close-auth) ×
+      button.auth-close(type="button" aria-label="Cerrar formulario" data-close-auth) Ã—
       .auth-panel
         p.auth-brand-line
           +brandMark(activePage || 'home')
           strong Palkia Unova
-        h2#auth-title Inicia sesión
-        p.auth-intro#auth-intro Accede con tu correo electrónico y contraseña.
+        h2#auth-title Inicia sesiÃ³n
+        p.auth-intro#auth-intro Accede con tu correo electrÃ³nico y contraseÃ±a.
         p.auth-live-indicator
           span(aria-hidden="true")
-          | El acceso se valida en línea con el servidor.
+          | El acceso se valida en lÃ­nea con el servidor.
 
         form#login-form.auth-form
           .form-field
-            label(for="login-email") Correo electrónico
+            label(for="login-email") Correo electrÃ³nico
             input#login-email(
               type="email"
               name="email"
@@ -53,42 +53,66 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
             )
             small.auth-field-feedback#login-email-feedback(data-field-feedback="email" aria-live="polite")
           .form-field
-            label(for="login-password") Contraseña
+            label(for="login-password") ContraseÃ±a
             input#login-password(
               type="password"
               name="password"
               autocomplete="current-password"
               minlength="1"
               maxlength="128"
-              placeholder="Ingresa tu contraseña"
+              placeholder="Ingresa tu contraseÃ±a"
               aria-describedby="login-password-feedback"
               required
             )
             small.auth-field-feedback#login-password-feedback(data-field-feedback="password" aria-live="polite")
-          button.button.button-primary.auth-submit(type="submit") Iniciar sesión
+          button.button.button-primary.auth-submit(type="submit") Iniciar sesiÃ³n
           p.form-switch
-            | ¿Aún no tienes cuenta?
+            | Â¿AÃºn no tienes cuenta?
             button.text-button(type="button" data-switch-auth="register") Crear cuenta
           p.form-switch
-            button.text-button(type="button" data-switch-auth="forgot") ¿Olvidaste tu contraseña?
+            button.text-button(type="button" data-switch-auth="forgot") Â¿Olvidaste tu contraseÃ±a?
 
-        form#register-form.auth-form(hidden)
+        form#register-form.auth-form(hidden novalidate)
+          //- Requisitos individuales mostrados debajo de cada campo.
+            strong Antes de continuar
+            ul
+              li Completa todos los campos obligatorios.
+              li El nombre y el apellido deben tener entre 2 y 40 caracteres.
+              li El nÃºmero de documento debe tener entre 5 y 20 caracteres.
+              li El telÃ©fono debe contener entre 7 y 15 dÃ­gitos.
+              li Usa un correo electrÃ³nico vÃ¡lido y una contraseÃ±a de 8 a 64 caracteres.
+              li La confirmaciÃ³n debe coincidir con la contraseÃ±a.
           .auth-form-grid
             .form-field
-              label(for="register-name") Nombre completo
-              input#register-name(
+              label(for="register-first-name") Nombre
+              input#register-first-name(
                 type="text"
-                name="fullName"
-                autocomplete="name"
+                name="firstName"
+                autocomplete="given-name"
                 minlength="2"
-                maxlength="80"
-                placeholder="Ej. Ana María Pérez"
-                aria-describedby="name-hint"
+                maxlength="40"
+                placeholder="Ej. Ana MarÃ­a PÃ©rez"
+                aria-describedby="register-first-name-feedback"
                 required
               )
-              small#name-hint.input-hint De 2 a 80 caracteres.
+              small.auth-field-feedback#register-first-name-feedback(data-register-feedback="firstName" aria-live="polite")
+              small.input-hint 2â€“40 letras
             .form-field
-              label(for="register-email") Correo electrónico
+              label(for="register-last-name") Apellido
+              input#register-last-name(
+                type="text"
+                name="lastName"
+                autocomplete="family-name"
+                minlength="2"
+                maxlength="40"
+                placeholder="Ej. Perez"
+                aria-describedby="register-last-name-feedback"
+                required
+              )
+              small.auth-field-feedback#register-last-name-feedback(data-register-feedback="lastName" aria-live="polite")
+              small.input-hint 2â€“40 letras
+            .form-field
+              label(for="register-email") Correo electrÃ³nico
               input#register-email(
                 type="email"
                 name="email"
@@ -96,12 +120,13 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
                 minlength="6"
                 maxlength="254"
                 placeholder="tu@correo.com"
-                aria-describedby="register-email-hint"
+                aria-describedby="register-email-feedback"
                 required
               )
-              small#register-email-hint.input-hint Hasta 254 caracteres.
+              small.auth-field-feedback#register-email-feedback(data-register-feedback="email" aria-live="polite")
+              small.input-hint Ej. tu@correo.com
             .form-field
-              label(for="register-phone") Teléfono
+              label(for="register-phone") TelÃ©fono
               input#register-phone(
                 type="tel"
                 name="phone"
@@ -111,39 +136,73 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
                 maxlength="20"
                 pattern="[0-9\\s+\\x2d()]{7,20}"
                 placeholder="Ej. 300 123 4567"
-                aria-describedby="phone-hint"
+                aria-describedby="register-phone-feedback"
                 required
               )
-              small#phone-hint.input-hint De 7 a 15 dígitos (puedes incluir +, espacios o guiones).
+              small.auth-field-feedback#register-phone-feedback(data-register-feedback="phone" aria-live="polite")
+              small.input-hint 7â€“15 dÃ­gitos
+              small#phone-hint.input-hint De 7 a 15 dÃ­gitos (puedes incluir +, espacios o guiones).
             .form-field
               label(for="register-document-type") Tipo de documento
-              select#register-document-type(name="documentType" required)
-                option(value="" selected disabled) Selecciona una opción
+              select#register-document-type(name="documentType" aria-describedby="register-document-type-feedback" required)
+                option(value="" selected disabled) Selecciona una opciÃ³n
                 option(value="national-id") Documento nacional de identidad
-                option(value="foreign-resident") Documento de extranjería
+                option(value="foreign-resident") Documento de extranjerÃ­a
                 option(value="passport") Pasaporte
-                option(value="other") Otro documento
+              small.auth-field-feedback#register-document-type-feedback(data-register-feedback="documentType" aria-live="polite")
+              small.input-hint CC Â· CE Â· Pasaporte
+            .form-field
+              label(for="register-document-number") Numero de documento
+              input#register-document-number(
+                type="text"
+                name="documentNumber"
+                autocomplete="off"
+                inputmode="numeric"
+                minlength="5"
+                maxlength="20"
+                pattern="[A-Za-z0-9-]{5,20}"
+                placeholder="Ej. 1234567890"
+                aria-describedby="register-document-number-feedback"
+                required
+              )
+              small.auth-field-feedback#register-document-number-feedback(data-register-feedback="documentNumber" aria-live="polite")
+              small.input-hint 5â€“20 caracteres
           .form-field
-            label(for="register-password") Contraseña
+            label(for="register-password") ContraseÃ±a
             input#register-password(
               type="password"
               name="password"
               autocomplete="new-password"
               minlength="8"
               maxlength="64"
-              placeholder="Mínimo 8 caracteres"
-              aria-describedby="password-hint"
+              placeholder="MÃ­nimo 8 caracteres"
+              aria-describedby="register-password-feedback"
               required
             )
-            small#password-hint.input-hint Entre 8 y 64 caracteres.
+            small.auth-field-feedback#register-password-feedback(data-register-feedback="password" aria-live="polite")
+            small.input-hint 8â€“64 caracteres
+          .form-field
+            label(for="register-password-confirm") Confirmar contraseÃ±a
+            input#register-password-confirm(
+              type="password"
+              name="confirmPassword"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="64"
+              placeholder="Repite tu contraseÃ±a"
+              aria-describedby="register-password-confirm-feedback"
+              required
+            )
+            small.auth-field-feedback#register-password-confirm-feedback(data-register-feedback="confirmPassword" aria-live="polite")
+            small.input-hint Debe coincidir
           button.button.button-primary.auth-submit(type="submit") Crear cuenta
           p.form-switch
-            | ¿Ya tienes cuenta?
-            button.text-button(type="button" data-switch-auth="login") Iniciar sesión
+            | Â¿Ya tienes cuenta?
+            button.text-button(type="button" data-switch-auth="login") Iniciar sesiÃ³n
 
         form#forgot-password-form.auth-form(hidden)
           .form-field
-            label(for="forgot-email") Correo electrónico
+            label(for="forgot-email") Correo electrÃ³nico
             input#forgot-email(
               type="email"
               name="email"
@@ -155,27 +214,28 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
             )
           button.button.button-primary.auth-submit(type="submit") Enviar instrucciones
           p.form-switch
-            button.text-button(type="button" data-switch-auth="login") Volver a iniciar sesión
+            button.text-button(type="button" data-switch-auth="login") Volver a iniciar sesiÃ³n
 
         form#reset-password-form.auth-form(hidden)
           input#reset-token(type="hidden" name="token")
           .form-field
-            label(for="reset-password") Nueva contraseña
+            label(for="reset-password") Nueva contraseÃ±a
             input#reset-password(
               type="password"
               name="password"
               autocomplete="new-password"
               minlength="8"
               maxlength="64"
-              placeholder="Mínimo 8 caracteres"
+              placeholder="MÃ­nimo 8 caracteres"
               required
             )
             small.input-hint Entre 8 y 64 caracteres.
-          button.button.button-primary.auth-submit(type="submit") Guardar contraseña
+          button.button.button-primary.auth-submit(type="submit") Guardar contraseÃ±a
 
         section.auth-account#auth-account(hidden)
           p#auth-account-message
           a.button.button-primary.auth-submit#dashboard-link(href="/dashboard") Ir a mi panel
-          button.button.button-primary.auth-submit#logout-button(type="button") Cerrar sesión
+          button.button.button-primary.auth-submit#logout-button(type="button") Cerrar sesiÃ³n
 
         p.auth-status#auth-status(role="status" aria-live="polite" hidden)
+
