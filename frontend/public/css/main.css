@@ -1533,7 +1533,7 @@ main > section {
 }
 
 .service-card-expandable[open] .service-card-toggle::after {
-  content: "−";
+  content: "\u00e2\u02c6\u2019";
 }
 
 .service-card-featured .service-card-toggle,
@@ -4187,3 +4187,4 @@ dialog.auth-dialog-fullscreen::backdrop {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+

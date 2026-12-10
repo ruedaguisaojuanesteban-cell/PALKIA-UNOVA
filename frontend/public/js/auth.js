@@ -29,14 +29,14 @@ if (authDialog) {
     accountPanel.hidden = true;
     title.textContent = {
       register: 'Crea tu cuenta',
-      forgot: 'Recupera tu contraseña',
-      reset: 'Elige una contraseña nueva'
-    }[formName] || 'Inicia sesión';
+      forgot: 'Recupera tu contrase\u00c3\u00b1a',
+      reset: 'Elige una contrase\u00c3\u00b1a nueva'
+    }[formName] || 'Inicia sesi\u00c3\u00b3n';
     intro.textContent = {
       register: 'Completa tus datos para crear una cuenta.',
-      forgot: 'Te enviaremos un enlace de recuperación si la cuenta está activa.',
-      reset: 'El enlace de recuperación tiene un solo uso y vence en 30 minutos.'
-    }[formName] || 'Accede con tu correo electrónico y contraseña.';
+      forgot: 'Te enviaremos un enlace de recuperaci\u00c3\u00b3n si la cuenta est\u00c3\u00a1 activa.',
+      reset: 'El enlace de recuperaci\u00c3\u00b3n tiene un solo uso y vence en 30 minutos.'
+    }[formName] || 'Accede con tu correo electr\u00c3\u00b3nico y contrase\u00c3\u00b1a.';
     setStatus('');
 
     if (focusForm) {
@@ -50,9 +50,9 @@ if (authDialog) {
     forgotPasswordForm.hidden = true;
     resetPasswordForm.hidden = true;
     accountPanel.hidden = false;
-    title.textContent = 'Sesión iniciada';
-    intro.textContent = 'Tu cuenta está conectada a Palkia Unova.';
-    accountMessage.textContent = `${user.name} · ${user.email}`;
+    title.textContent = 'Sesi\u00c3\u00b3n iniciada';
+    intro.textContent = 'Tu cuenta est\u00c3\u00a1 conectada a Palkia Unova.';
+    accountMessage.textContent = `${user.name} \u00c2\u00b7 ${user.email}`;
     dashboardLink.href = user.dashboardUrl || '/dashboard';
     setStatus('');
   }
@@ -81,15 +81,15 @@ if (authDialog) {
       message = showEmptyError ? 'Este campo es obligatorio.' : '';
     } else if (input.validity.typeMismatch) {
       hasError = true;
-      message = 'Escribe un correo electrónico válido.';
+      message = 'Escribe un correo electr\u00c3\u00b3nico v\u00c3\u00a1lido.';
     } else if (input.validity.tooShort) {
       hasError = true;
       message = `Usa al menos ${input.minLength} caracteres.`;
     } else if (input.type === 'password' && input.value.length < 1) {
       hasError = true;
-      message = 'Ingresa tu contraseña.';
+      message = 'Ingresa tu contrase\u00c3\u00b1a.';
     } else {
-      message = 'Listo; se verificará de forma segura al ingresar.';
+      message = 'Listo; se verificar\u00c3\u00a1 de forma segura al ingresar.';
     }
 
     input.parentElement.classList.toggle('has-error', hasError);
@@ -104,6 +104,83 @@ if (authDialog) {
     loginEmailFeedback.textContent = '';
     loginPasswordFeedback.textContent = '';
   }
+
+  const registerFields = [
+    ['firstName', registerForm.querySelector('[name="firstName"]')],
+    ['lastName', registerForm.querySelector('[name="lastName"]')],
+    ['documentType', registerForm.querySelector('[name="documentType"]')],
+    ['documentNumber', registerForm.querySelector('[name="documentNumber"]')],
+    ['email', registerForm.querySelector('[name="email"]')],
+    ['phone', registerForm.querySelector('[name="phone"]')],
+    ['password', registerForm.querySelector('[name="password"]')],
+    ['confirmPassword', registerForm.querySelector('[name="confirmPassword"]')]
+  ];
+  function validateRegisterField(field, showEmptyError = false) {
+    const [name, input] = field;
+    const feedback = registerForm.querySelector(`[data-register-feedback="${name}"]`);
+    if (!input || !feedback) return true;
+    const value = input.value.trim();
+    let message = '';
+    let error = false;
+
+    if (!value) {
+      error = showEmptyError;
+      message = showEmptyError ? 'Este campo es obligatorio.' : '';
+    } else if (name === 'firstName' || name === 'lastName') {
+      if (value.length < 2 || value.length > 40 || !/^\p{L}+(?:[ '\-]\p{L}+)*$/u.test(value)) {
+        error = true;
+        message = 'Usa 2\u00e2\u20ac\u201c40 letras.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'documentType') {
+      if (!['national-id', 'foreign-resident', 'passport'].includes(value)) {
+        error = true;
+        message = 'Selecciona una opci\u00c3\u00b3n.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'documentNumber') {
+      if (!/^[A-Za-z0-9-]{5,20}$/.test(value)) {
+        error = true;
+        message = 'Usa 5\u00e2\u20ac\u201c20 caracteres.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'email') {
+      if (!input.validity.valid) {
+        error = true;
+        message = 'Escribe un correo v\u00c3\u00a1lido.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'phone') {
+      if (!/^[0-9]{7,15}$/.test(value.replace(/[\s+\-()]/g, ''))) {
+        error = true;
+        message = 'Usa 7\u00e2\u20ac\u201c15 d\u00c3\u00adgitos.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'password') {
+      if (value.length < 8 || value.length > 64) {
+        error = true;
+        message = 'Usa 8\u00e2\u20ac\u201c64 caracteres.';
+      } else message = '\u00e2\u0153\u201c Correcto';
+    } else if (name === 'confirmPassword') {
+      const password = registerForm.querySelector('[name="password"]').value;
+      if (value !== password || value.length < 8) {
+        error = true;
+        message = 'No coinciden.';
+      } else message = '\u00e2\u0153\u201c Coinciden';
+    }
+
+    input.setCustomValidity(error ? message : '');
+    input.parentElement.classList.toggle('has-error', error);
+    input.parentElement.classList.toggle('is-valid', Boolean(value) && !error);
+    feedback.textContent = message;
+    return !error && Boolean(value);
+  }
+
+  registerFields.forEach((field) => {
+    const input = field[1];
+    input.addEventListener('input', () => {
+      validateRegisterField(field, false);
+      if (field[0] === 'password') {
+        validateRegisterField(registerFields.find(([name]) => name === 'confirmPassword'), false);
+      }
+    });
+    input.addEventListener('blur', () => validateRegisterField(field, true));
+  });
 
   [[loginEmail, loginEmailFeedback], [loginPassword, loginPasswordFeedback]]
     .forEach(([input, feedback]) => {
@@ -128,14 +205,14 @@ if (authDialog) {
         }
       });
     } catch {
-      throw new Error('No se pudo conectar con el servidor. Comprueba que esté iniciado.');
+      throw new Error('No se pudo conectar con el servidor. Comprueba que est\u00c3\u00a9 iniciado.');
     }
 
     let payload;
     try {
       payload = await response.json();
     } catch {
-      throw new Error('El servidor devolvió una respuesta no válida.');
+      throw new Error('El servidor devolvi\u00c3\u00b3 una respuesta no v\u00c3\u00a1lida.');
     }
 
     if (!response.ok) {
@@ -159,7 +236,7 @@ if (authDialog) {
       showForm('login', false);
       authDialog.showModal();
       setFormsDisabled(true);
-      setStatus('Comprobando tu sesión...', 'pending');
+      setStatus('Comprobando tu sesi\u00c3\u00b3n...', 'pending');
 
       try {
         const result = await requestJson('/api/auth/me');
@@ -192,6 +269,12 @@ if (authDialog) {
     loginForm.reset();
     resetLoginFeedback();
     registerForm.reset();
+    registerFields.forEach(([name, input]) => {
+      input.setCustomValidity('');
+      input.parentElement.classList.remove('has-error', 'is-valid');
+      const feedback = registerForm.querySelector(`[data-register-feedback="${name}"]`);
+      if (feedback) feedback.textContent = '';
+    });
     forgotPasswordForm.reset();
     resetPasswordForm.reset();
     showForm('login', false);
@@ -202,6 +285,14 @@ if (authDialog) {
       event.preventDefault();
       if (formBusy) {
         return;
+      }
+
+      if (form === registerForm) {
+        const registerValid = registerFields.every((field) => validateRegisterField(field, true));
+        if (!registerValid || !registerForm.checkValidity()) {
+          setStatus('Revisa los campos marcados antes de continuar.', 'error');
+          return;
+        }
       }
 
       formBusy = true;
@@ -221,7 +312,7 @@ if (authDialog) {
         const result = await requestJson(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
         });
         window.location.assign(result.user.dashboardUrl || '/dashboard');
       } catch (error) {
@@ -258,7 +349,7 @@ if (authDialog) {
     event.preventDefault();
     const submitButton = resetPasswordForm.querySelector('[type="submit"]');
     submitButton.disabled = true;
-    setStatus('Actualizando la contraseña...', 'pending');
+    setStatus('Actualizando la contrase\u00c3\u00b1a...', 'pending');
 
     try {
       const result = await requestJson('/api/auth/password-reset/complete', {
@@ -277,7 +368,7 @@ if (authDialog) {
 
   logoutButton.addEventListener('click', async () => {
     logoutButton.disabled = true;
-    setStatus('Cerrando sesión...', 'pending');
+    setStatus('Cerrando sesi\u00c3\u00b3n...', 'pending');
 
     try {
       const result = await requestJson('/api/auth/logout', { method: 'POST' });
@@ -305,3 +396,4 @@ if (authDialog) {
     resetPasswordForm.querySelector('input[type="password"]').focus();
   }
 }
+
