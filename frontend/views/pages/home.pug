@@ -12,12 +12,10 @@ block content
             h1#hero-title Tu lugar para estacionar y #[span seguir tu camino.]
             p.hero-description Espacios para autos y motos, con una experiencia organizada desde la llegada hasta la salida.
             .hero-actions
-              a.button.button-primary(href="/servicios")
-                | Conoce nuestros servicios
-                span(aria-hidden="true") →
-              button.button.button-secondary(type="button" data-open-auth)
+              button.button.button-primary(type="button" data-open-auth)
                 | Reserva tu llegada
-              a.text-link(href="/empresa") Conoce la empresa
+                span(aria-hidden="true") →
+              a.button.button-secondary(href="/servicios") Conoce nuestros servicios
           .hero-visual(aria-hidden="true")
             .hero-showcase-card
               .hero-showcase-glow
@@ -69,22 +67,12 @@ block content
                   path(d="M22 57H54M29 63H47" stroke="#c4b5fd" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round")
                   circle(cx="58" cy="15" r="4" fill="#67e8f9")
                   circle(cx="58" cy="15" r="7" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="2")
-              .hero-control-actions(aria-label="Acciones del control inteligente")
-                button.hero-control-action(type="button" data-hero-map-filter="disponible" aria-controls="mapa-celdas")
-                  span.hero-control-value(data-hero-count="available") —
-                  span espacios libres
-                  span(aria-hidden="true") →
-                button.hero-control-action(type="button" data-hero-map-filter="ocupado" aria-controls="mapa-celdas")
-                  span.hero-control-value(data-hero-count="occupied") —
-                  span ocupados
-                  span(aria-hidden="true") →
               .hero-showcase-hud
                 .hud-badge
                   span.live-dot(aria-hidden="true")
                   strong PALKIA UNOVA
                 .hud-stats
-                  span Autos &amp; Motos
-                  span Control inteligente 24/7
+                  span Autos y motos · 24/7
 
       section.home-highlights(aria-label="Lo que encontrarás en Palkia Unova")
         .container.home-highlights-grid
@@ -103,26 +91,6 @@ block content
             div
               h2 Acceso organizado
               p Registro de entradas, salidas y cobros.
-
-      section.home-trust-strip(aria-label="Indicadores de confianza" data-reveal)
-        .container.home-trust-grid
-          .home-trust-item
-            strong 24/7
-            span Monitoreo operativo
-          .home-trust-item
-            strong En vivo
-            span Disponibilidad actualizada
-          .home-trust-item
-            strong 5 perfiles
-            span Una experiencia por rol
-
-      section#mapa-celdas.home-cells-section(aria-label="Disponibilidad de celdas en vivo" data-reveal)
-        .container
-          - var boardMode = 'public'
-          - var role = 'public'
-          - var boardTitle = 'Disponibilidad de celdas en tiempo real'
-          - var boardSubtitle = 'Explora nuestras zonas para autos y motos, filtra por disponibilidad y selecciona una celda libre para reservar.'
-          include ../partials/parking-cells-board.pug
 
       section#roles.role-preview(aria-labelledby="roles-title" data-reveal)
         .container
@@ -155,6 +123,13 @@ block content
             details.role-preview-card(data-reveal style="--stagger: 3")
               summary
                 span.role-preview-number 04
+                span.role-preview-name Supervisor
+              .role-preview-body
+                p Supervisa la operación diaria, el equipo en turno y los reportes de ingresos.
+                span Operación · Reportes · Equipo
+            details.role-preview-card(data-reveal style="--stagger: 4")
+              summary
+                span.role-preview-number 05
                 span.role-preview-name Administrador
               .role-preview-body
                 p Configura usuarios, roles, tarifas y la infraestructura de los parqueaderos.

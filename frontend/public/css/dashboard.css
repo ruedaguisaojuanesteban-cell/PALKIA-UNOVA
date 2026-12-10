@@ -423,7 +423,7 @@
 
 .admin-user-update {
   display: flex;
-  min-width: 290px;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -432,7 +432,7 @@
 .resource-action-form,
 .resource-delete-form {
   display: flex;
-  min-width: 180px;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -449,7 +449,9 @@
 }
 
 .table-scroll {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
@@ -2039,4 +2041,5 @@
   .account-summary { max-width: 55%; }
   .cells-analytics-grid { grid-template-columns: 1fr; }
   .button { min-height: 44px; }
+  .user-directory-stats { grid-template-columns: 1fr; }
 }
