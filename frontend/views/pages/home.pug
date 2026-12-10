@@ -1,3 +1,52 @@
+extends ../layouts/main.pug
+
+block content
+  .site-shell
+    include ../partials/site-header.pug
+
+    main#contenido
+      section.hero#inicio(aria-labelledby="hero-title")
+        .container.hero-grid
+          .hero-copy
+            p.eyebrow Parqueadero Palkia Unova
+            h1#hero-title Tu lugar para estacionar y #[span seguir tu camino.]
+            p.hero-description Espacios para autos y motos, con una experiencia organizada desde la llegada hasta la salida.
+            .hero-actions
+              a.button.button-primary(href="/servicios") Conoce nuestros servicios
+              button.button.button-secondary(type="button" data-open-auth) Reserva tu llegada
+              a.text-link(href="/empresa") Conoce la empresa
+          .hero-visual(aria-hidden="true")
+            .hero-showcase-card
+              .hero-showcase-glow
+              .hero-showcase-hud
+                .hud-badge
+                  span.live-dot(aria-hidden="true")
+                  strong PALKIA UNOVA
+                .hud-stats
+                  span Autos & Motos
+                  span Control inteligente 24/7
+
+      section.home-highlights(aria-label="Lo que encontraras en Palkia Unova")
+        .container.home-highlights-grid
+          article.home-highlight(data-reveal)
+            span.home-highlight-icon(aria-hidden="true") 01
+            div
+              h2 Para autos y motos
+              p Opciones organizadas por tipo de vehiculo.
+          article.home-highlight(data-reveal)
+            span.home-highlight-icon(aria-hidden="true") 02
+            div
+              h2 Reserva tu llegada
+              p Registra el vehiculo y la hora prevista.
+          article.home-highlight(data-reveal)
+            span.home-highlight-icon(aria-hidden="true") 03
+            div
+              h2 Acceso organizado
+              p Registro de entradas, salidas y cobros.
+
+      section.home-trust-strip(aria-label="Indicadores de confianza" data-reveal)
+        .container.home-trust-grid
+          .home-trust-item
             strong 24/7
             span Monitoreo operativo
           .home-trust-item
@@ -7,44 +56,37 @@
             strong 5 perfiles
             span Una experiencia por rol
 
-
       section#roles.role-preview(aria-labelledby="roles-title" data-reveal)
         .container
           .section-heading
             p.eyebrow Accesos por perfil
             h2#roles-title Cada rol, una forma clara de trabajar.
-            p.section-description Abre un perfil para conocer sus módulos y responsabilidades dentro del parqueadero.
+            p.section-description Abre un perfil para conocer sus modulos y responsabilidades dentro del parqueadero.
           .role-preview-grid
-            details.role-preview-card(data-reveal style="--stagger: 0")
+            details.role-preview-card(data-reveal)
               summary
                 span.role-preview-number 01
                 span.role-preview-name Cliente
               .role-preview-body
-                p Consulta tus vehículos, crea reservas y revisa el historial de tus visitas.
-                span Vehículos · Reservas · Historial
-            details.role-preview-card(data-reveal style="--stagger: 1")
+                p Consulta tus vehiculos, crea reservas y revisa el historial de tus visitas.
+            details.role-preview-card(data-reveal)
               summary
                 span.role-preview-number 02
                 span.role-preview-name Operador
               .role-preview-body
                 p Registra ingresos y salidas, controla espacios y consulta facturas.
-                span Accesos · Espacios · Facturación
-            details.role-preview-card(data-reveal style="--stagger: 2")
+            details.role-preview-card(data-reveal)
               summary
                 span.role-preview-number 03
                 span.role-preview-name Vigilante
               .role-preview-body
-                p Supervisa los accesos y reporta novedades relacionadas con el parqueadero.
-                span Accesos · Espacios · Incidentes
-            details.role-preview-card(data-reveal style="--stagger: 3")
+                p Supervisa los accesos y reporta novedades.
+            details.role-preview-card(data-reveal)
               summary
                 span.role-preview-number 04
                 span.role-preview-name Administrador
               .role-preview-body
-                p Configura usuarios, roles, tarifas y la infraestructura de los parqueaderos.
-                span Usuarios · Roles · Tarifas · Parqueaderos
-
+                p Configura usuarios, roles, tarifas y parqueaderos.
 
     include ../partials/site-footer.pug
     include ../partials/auth-dialog.pug
-
